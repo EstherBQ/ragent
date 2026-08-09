@@ -9,6 +9,7 @@
 
 <p align="center">
   <strong>后端程序员转型 AI 工程师的第一站</strong><br/>
+   <strong>免责声明：我在github代码：https://github.com/nageoffer/ragent.git 稍微修改了一下，并且推到了自己的github上。我只是付费学习AI应用开发项目，如有抄袭，先私聊我，不要举报我哦！</strong><br/>
 </p>
 
 <p align="center">
