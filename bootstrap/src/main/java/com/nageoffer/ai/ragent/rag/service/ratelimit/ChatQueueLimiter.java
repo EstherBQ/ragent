@@ -33,9 +33,9 @@ import com.nageoffer.ai.ragent.rag.dto.MessageDelta;
 import com.nageoffer.ai.ragent.rag.dto.MetaPayload;
 import com.nageoffer.ai.ragent.rag.enums.SSEEventType;
 import com.nageoffer.ai.ragent.rag.service.ConversationGroupService;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.logging.log4j.util.Strings;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -48,7 +48,6 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class ChatQueueLimiter {
 
     private static final String REJECT_MESSAGE = "系统繁忙，请稍后再试";
@@ -60,6 +59,21 @@ public class ChatQueueLimiter {
     private final ConversationMemoryService memoryService;
     private final ConversationGroupService conversationGroupService;
     private final MemoryProperties memoryProperties;
+
+    public ChatQueueLimiter(
+            FairDistributedRateLimiter chatRateLimiter,
+            @Qualifier("chatEntryExecutor") Executor chatEntryExecutor,
+            RAGRateLimitProperties rateLimitProperties,
+            ConversationMemoryService memoryService,
+            ConversationGroupService conversationGroupService,
+            MemoryProperties memoryProperties) {
+        this.chatRateLimiter = chatRateLimiter;
+        this.chatEntryExecutor = chatEntryExecutor;
+        this.rateLimitProperties = rateLimitProperties;
+        this.memoryService = memoryService;
+        this.conversationGroupService = conversationGroupService;
+        this.memoryProperties = memoryProperties;
+    }
 
     public void enqueue(String question, String conversationId, SseEmitter emitter, Runnable onAcquire) {
         if (!Boolean.TRUE.equals(rateLimitProperties.getGlobalEnabled())) {

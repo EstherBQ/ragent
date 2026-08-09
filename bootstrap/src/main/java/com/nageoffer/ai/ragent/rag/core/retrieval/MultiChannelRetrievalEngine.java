@@ -30,8 +30,8 @@ import com.nageoffer.ai.ragent.rag.core.retrieval.channel.SearchChannelResult;
 import com.nageoffer.ai.ragent.rag.core.retrieval.channel.SearchContext;
 import com.nageoffer.ai.ragent.rag.core.retrieval.postprocessor.SearchResultPostProcessor;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -58,7 +58,6 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class MultiChannelRetrievalEngine {
 
     private final List<SearchChannel> searchChannels;
@@ -66,6 +65,19 @@ public class MultiChannelRetrievalEngine {
     private final RetrievalScopeResolver retrievalScopeResolver;
     private final Executor ragRetrievalExecutor;
     private final SearchChannelProperties searchProperties;
+
+    public MultiChannelRetrievalEngine(
+            List<SearchChannel> searchChannels,
+            List<SearchResultPostProcessor> postProcessors,
+            RetrievalScopeResolver retrievalScopeResolver,
+            @Qualifier("ragRetrievalExecutor") Executor ragRetrievalExecutor,
+            SearchChannelProperties searchProperties) {
+        this.searchChannels = searchChannels;
+        this.postProcessors = postProcessors;
+        this.retrievalScopeResolver = retrievalScopeResolver;
+        this.ragRetrievalExecutor = ragRetrievalExecutor;
+        this.searchProperties = searchProperties;
+    }
 
     /**
      * 执行多通道检索（仅 KB 场景）

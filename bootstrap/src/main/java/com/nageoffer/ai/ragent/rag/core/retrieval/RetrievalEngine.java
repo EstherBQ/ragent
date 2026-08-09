@@ -37,8 +37,8 @@ import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import io.modelcontextprotocol.spec.McpSchema.TextContent;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -61,7 +61,6 @@ import static com.nageoffer.ai.ragent.rag.constant.RAGConstant.MULTI_CHANNEL_KEY
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class RetrievalEngine {
 
     private final SearchChannelProperties searchProperties;
@@ -72,6 +71,25 @@ public class RetrievalEngine {
     private final MultiChannelRetrievalEngine multiChannelRetrievalEngine;
     private final Executor ragContextExecutor;
     private final Executor mcpBatchExecutor;
+
+    public RetrievalEngine(
+            SearchChannelProperties searchProperties,
+            ContextFormatter contextFormatter,
+            PromptTemplateLoader templateLoader,
+            McpParameterExtractor mcpParameterExtractor,
+            McpToolRegistry mcpToolRegistry,
+            MultiChannelRetrievalEngine multiChannelRetrievalEngine,
+            @Qualifier("ragContextExecutor") Executor ragContextExecutor,
+            @Qualifier("mcpBatchExecutor") Executor mcpBatchExecutor) {
+        this.searchProperties = searchProperties;
+        this.contextFormatter = contextFormatter;
+        this.templateLoader = templateLoader;
+        this.mcpParameterExtractor = mcpParameterExtractor;
+        this.mcpToolRegistry = mcpToolRegistry;
+        this.multiChannelRetrievalEngine = multiChannelRetrievalEngine;
+        this.ragContextExecutor = ragContextExecutor;
+        this.mcpBatchExecutor = mcpBatchExecutor;
+    }
 
     /**
      * 检索方法：根据子问题意图列表执行检索，整合知识库和MCP工具的结果

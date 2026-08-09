@@ -26,6 +26,7 @@ import com.nageoffer.ai.ragent.rag.core.vector.VectorRetrieverService;
 import com.nageoffer.ai.ragent.rag.core.vector.strategy.CollectionParallelRetriever;
 import com.nageoffer.ai.ragent.rag.core.vector.strategy.IntentParallelRetriever;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -58,7 +59,7 @@ public class VectorSearchChannel implements SearchChannel {
 
     public VectorSearchChannel(VectorRetrieverService retrieverService,
                                SearchChannelProperties properties,
-                               Executor innerRetrievalExecutor) {
+                               @Qualifier("innerRetrievalExecutor") Executor innerRetrievalExecutor) {
         this.properties = properties;
         this.retrieverService = retrieverService;
         this.intentRetriever = new IntentParallelRetriever(retrieverService, innerRetrievalExecutor);

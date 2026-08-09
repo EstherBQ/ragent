@@ -23,7 +23,6 @@ import com.nageoffer.ai.ragent.rag.dto.IntentGroup;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
 import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
 import com.nageoffer.ai.ragent.rag.core.rewrite.RewriteResult;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -41,12 +40,17 @@ import static com.nageoffer.ai.ragent.rag.enums.IntentKind.SYSTEM;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class IntentResolver {
 
-    @Qualifier("defaultIntentClassifier")
     private final IntentClassifier intentClassifier;
     private final Executor intentClassifyExecutor;
+
+    public IntentResolver(
+            @Qualifier("defaultIntentClassifier") IntentClassifier intentClassifier,
+            @Qualifier("intentClassifyExecutor") Executor intentClassifyExecutor) {
+        this.intentClassifier = intentClassifier;
+        this.intentClassifyExecutor = intentClassifyExecutor;
+    }
 
     @RagTraceNode(name = "intent-resolve", type = "INTENT")
     public List<SubQuestionIntent> resolve(RewriteResult rewriteResult) {

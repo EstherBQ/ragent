@@ -1,0 +1,147 @@
+nohup: ignoring input
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-08-09T22:51:41.558+08:00  INFO 83141 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Starting RagentApplication using Java 17.0.19 with PID 83141 (/opt/ragent/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar started by ubuntu in /opt/ragent)
+2026-08-09T22:51:41.569+08:00  INFO 83141 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-08-09T22:51:44.725+08:00  INFO 83141 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-08-09T22:51:44.730+08:00  INFO 83141 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-08-09T22:51:44.843+08:00  INFO 83141 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 85 ms. Found 0 Redis repository interfaces.
+2026-08-09T22:51:46.443+08:00  WARN 83141 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration' of type [com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration$$SpringCGLIB$$0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [graphSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-08-09T22:51:46.491+08:00  WARN 83141 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'mzt.log.record-com.mzt.logapi.starter.configuration.LogRecordProperties' of type [com.mzt.logapi.starter.configuration.LogRecordProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [graphSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-08-09T22:51:46.515+08:00  WARN 83141 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'logRecordPerformanceMonitor' of type [com.mzt.logapi.service.impl.DefaultLogRecordPerformanceMonitor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [graphSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-08-09T22:51:47.501+08:00  INFO 83141 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-08-09T22:51:47.526+08:00  INFO 83141 --- [ragent-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-09T22:51:47.527+08:00  INFO 83141 --- [ragent-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-08-09T22:51:47.576+08:00  INFO 83141 --- [ragent-service] [           main] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring embedded WebApplicationContext
+2026-08-09T22:51:47.577+08:00  INFO 83141 --- [ragent-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5811 ms
+2026-08-09T22:51:47.684+08:00  INFO 83141 --- [ragent-service] [           main] org.redisson.Version                     : Redisson 4.0.0
+2026-08-09T22:51:48.863+08:00  INFO 83141 --- [ragent-service] [isson-netty-1-4] o.redisson.connection.ConnectionsHolder  : 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-08-09T22:51:48.968+08:00  INFO 83141 --- [ragent-service] [sson-netty-1-19] o.redisson.connection.ConnectionsHolder  : 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.14 
+2026-08-09T22:51:54.265+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.c.p.m.MinerUPollingExecutor      : MinerUPollingExecutor 启动: schedulerThreads=4
+2026-08-09T22:51:54.312+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.c.p.mineru.MinerUDocumentParser  : MinerU 分布式解析限流初始化: semaphoreName=rag:mineru:parse, maxConcurrent=5
+2026-08-09T22:51:54.446+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.c.p.registry.ParserRegistry      : 解析器注册表就绪 精确键=30 通配键=1 自检扩展名=21 全部精确命中
+2026-08-09T22:51:55.746+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.k.config.SemaphoreInitializer    : Initialized document upload semaphore: name=rag:document:upload, maxConcurrent=10
+2026-08-09T22:51:55.950+08:00  INFO 83141 --- [ragent-service] [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (ragent-producer_pg) init on namesrv 127.0.0.1:9876
+2026-08-09T22:51:56.392+08:00  INFO 83141 --- [ragent-service] [           main] ocketMQMessageListenerContainerRegistrar : Register the listener to container, listenerBeanName:knowledgeBaseCleanupConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-08-09T22:51:56.405+08:00  INFO 83141 --- [ragent-service] [           main] ocketMQMessageListenerContainerRegistrar : Register the listener to container, listenerBeanName:knowledgeDocumentChunkConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_2
+2026-08-09T22:51:57.084+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪 bucket=ragent-sources
+2026-08-09T22:51:57.145+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪（公共读）bucket=ragent-assets
+2026-08-09T22:51:57.163+08:00  INFO 83141 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Starting...
+2026-08-09T22:51:57.502+08:00  INFO 83141 --- [ragent-service] [           main] com.zaxxer.hikari.pool.HikariPool        : RagentHikariPool - Added connection org.postgresql.jdbc.PgConnection@474172e5
+2026-08-09T22:51:57.507+08:00  INFO 83141 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Start completed.
+2026-08-09T22:51:57.551+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.config.VectorSpaceInitializer  : 向量共享空间就绪 collection=rag_default_store
+2026-08-09T22:51:58.152+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册跳过, 未发现任何工具执行器
+2026-08-09T22:51:58.152+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具自动注册完成, 共注册 0 个工具
+2026-08-09T22:51:58.495+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.m.McpClientAutoConfiguration : 连接 MCP Server: name=default, url=http://localhost:9099
+2026-08-09T22:52:00.345+08:00  INFO 83141 --- [ragent-service] [ient-1-Worker-1] i.m.client.LifecycleInitializer          : Server response with Protocol: 2025-11-25, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=false]], Info: Implementation[name=ragent-mcp-server, title=null, version=0.0.1] and Instructions null
+2026-08-09T22:52:00.525+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.m.McpClientAutoConfiguration : MCP Server [default] 返回 3 个工具
+2026-08-09T22:52:00.530+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册成功, toolId: sales_query
+2026-08-09T22:52:00.530+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册成功, toolId: ticket_query
+2026-08-09T22:52:00.530+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册成功, toolId: weather_query
+2026-08-09T22:52:00.552+08:00  INFO 83141 --- [ragent-service] [           main] ocketMQMessageListenerContainerRegistrar : Register the listener to container, listenerBeanName:messageFeedbackConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_3
+2026-08-09T22:52:00.683+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.f.d.SnowflakeIdInitializer       : 分布式Snowflake初始化完成, workerId: 1, datacenterId: 0
+2026-08-09T22:52:00.693+08:00  INFO 83141 --- [ragent-service] [           main] c.n.a.r.i.model.ChatTierConfigValidator  : chat 档位配置校验通过: tiers=[standard, deep, fast]
+2026-08-09T22:52:01.404+08:00  INFO 83141 --- [ragent-service] [           main] m.e.s.MybatisPlusApplicationContextAware : Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@716a7124
+2026-08-09T22:52:02.359+08:00  INFO 83141 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/api/ragent'
+2026-08-09T22:52:02.472+08:00  INFO 83141 --- [ragent-service] [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='knowledge-base-cleanup_cg', namespace='', namespaceV2='', nameServer='127.0.0.1:9876', topic='knowledge-base-cleanup_topic', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-08-09T22:52:02.499+08:00  INFO 83141 --- [ragent-service] [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='knowledge-document-chunk_cg', namespace='', namespaceV2='', nameServer='127.0.0.1:9876', topic='knowledge-document-chunk_topic', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-08-09T22:52:02.536+08:00  INFO 83141 --- [ragent-service] [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='message-feedback_cg', namespace='', namespaceV2='', nameServer='127.0.0.1:9876', topic='message-feedback_topic', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-08-09T22:52:02.563+08:00  INFO 83141 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Started RagentApplication in 22.452 seconds (process running for 23.761)
+2026-08-09T22:53:13.391+08:00  INFO 83141 --- [ragent-service] [nio-9090-exec-1] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-09T22:53:13.392+08:00  INFO 83141 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-09T22:53:13.394+08:00  INFO 83141 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-08-09T22:53:13.454+08:00  WARN 83141 --- [ragent-service] [nio-9090-exec-1] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://127.0.0.1/api/ragent/rag/v3/chat?question=%E4%BD%A0%E5%A5%BD&deepThinking=false [auth] not-login: 未能读取到有效 token
+2026-08-09T22:53:13.574+08:00  WARN 83141 --- [ragent-service] [nio-9090-exec-2] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://127.0.0.1/api/ragent/rag/v3/chat?question=%E4%BD%A0%E5%A5%BD [auth] not-login: 未能读取到有效 token
+2026-08-09T22:54:02.399+08:00  INFO 83141 --- [ragent-service] [ntry_executor_0] n.a.r.r.c.r.QueryTermMappingCacheManager : 术语映射缓存不存在，需要从数据库加载
+2026-08-09T22:54:02.408+08:00  INFO 83141 --- [ragent-service] [ntry_executor_0] n.a.r.r.c.r.QueryTermMappingCacheManager : 术语映射已保存到 Redis 缓存，共 0 条规则
+2026-08-09T22:54:02.408+08:00  INFO 83141 --- [ragent-service] [ntry_executor_0] c.n.a.r.r.c.r.QueryTermMappingService    : 术语映射规则从数据库加载完成，共 0 条规则
+2026-08-09T22:54:03.524+08:00  INFO 83141 --- [ragent-service] [ntry_executor_0] .n.a.r.r.c.r.MultiQuestionRewriteService : RAG用户问题查询改写+拆分：
+原始问题：告诉我怎么准备秋招
+归一化后：告诉我怎么准备秋招
+改写结果：秋招准备
+子问题：[秋招准备]
+
+2026-08-09T22:54:03.537+08:00  INFO 83141 --- [ragent-service] [sify_executor_0] c.n.a.r.r.c.i.IntentTreeCacheManager     : 意图树缓存不存在，需要从数据库加载
+2026-08-09T22:54:03.577+08:00  INFO 83141 --- [ragent-service] [text_executor_0] c.n.a.r.r.c.r.c.RetrievalScopeResolver   : 未识别出有效 KB 意图，检索走全局作用域
+2026-08-09T22:54:03.578+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 启用的检索通道：[VectorSearch]
+2026-08-09T22:54:03.582+08:00  INFO 83141 --- [ragent-service] [eval_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 执行检索通道：VectorSearch
+2026-08-09T22:54:03.582+08:00  WARN 83141 --- [ragent-service] [eval_executor_0] c.n.a.r.r.c.r.c.VectorSearchChannel      : 未找到任何 KB collection，跳过全局检索
+2026-08-09T22:54:03.586+08:00  WARN 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 通道 VectorSearch 完成但无结果 - 耗时：0ms
+2026-08-09T22:54:03.586+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 多通道检索统计 - 总通道数: 1, 有结果: 0, 无结果: 1, Chunk 总数: 0
+2026-08-09T22:54:03.587+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Deduplication 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:03.588+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Fusion 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:03.589+08:00  INFO 83141 --- [ragent-service] [text_executor_0] c.n.a.r.r.c.r.p.RerankPostProcessor      : Chunk 列表为空，跳过 Rerank
+2026-08-09T22:54:03.589+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Rerank 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:03.589+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 MetadataEnrichment 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:03.589+08:00  INFO 83141 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器链执行完成 - 初始: 0 个 Chunk, 最终: 0 个 Chunk
+2026-08-09T22:54:13.445+08:00  INFO 83141 --- [ragent-service] [ntry_executor_1] n.a.r.r.c.r.QueryTermMappingCacheManager : 术语映射已保存到 Redis 缓存，共 0 条规则
+2026-08-09T22:54:13.446+08:00  INFO 83141 --- [ragent-service] [ntry_executor_1] c.n.a.r.r.c.r.QueryTermMappingService    : 术语映射规则从数据库加载完成，共 0 条规则
+2026-08-09T22:54:14.260+08:00  INFO 83141 --- [ragent-service] [ntry_executor_1] .n.a.r.r.c.r.MultiQuestionRewriteService : RAG用户问题查询改写+拆分：
+原始问题：告诉我怎么准备秋招
+归一化后：告诉我怎么准备秋招
+改写结果：秋招准备
+子问题：[秋招准备]
+
+2026-08-09T22:54:14.266+08:00  INFO 83141 --- [ragent-service] [sify_executor_1] c.n.a.r.r.c.i.IntentTreeCacheManager     : 意图树缓存不存在，需要从数据库加载
+2026-08-09T22:54:14.279+08:00  INFO 83141 --- [ragent-service] [text_executor_1] c.n.a.r.r.c.r.c.RetrievalScopeResolver   : 未识别出有效 KB 意图，检索走全局作用域
+2026-08-09T22:54:14.279+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 启用的检索通道：[VectorSearch]
+2026-08-09T22:54:14.285+08:00  INFO 83141 --- [ragent-service] [eval_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 执行检索通道：VectorSearch
+2026-08-09T22:54:14.285+08:00  WARN 83141 --- [ragent-service] [eval_executor_1] c.n.a.r.r.c.r.c.VectorSearchChannel      : 未找到任何 KB collection，跳过全局检索
+2026-08-09T22:54:14.286+08:00  WARN 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 通道 VectorSearch 完成但无结果 - 耗时：1ms
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 多通道检索统计 - 总通道数: 1, 有结果: 0, 无结果: 1, Chunk 总数: 0
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Deduplication 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Fusion 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] c.n.a.r.r.c.r.p.RerankPostProcessor      : Chunk 列表为空，跳过 Rerank
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Rerank 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 MetadataEnrichment 完成 - 输入: 0 个 Chunk, 输出: 0 个 Chunk, 变化: 0
+2026-08-09T22:54:14.286+08:00  INFO 83141 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器链执行完成 - 初始: 0 个 Chunk, 最终: 0 个 Chunk
+2026-08-09T22:55:53.515+08:00 ERROR 83141 --- [ragent-service] [nio-9090-exec-3] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://106.52.214.87/api/ragent/admin/kg/graph [ex] ServiceException{code='B000001',message='知识图谱通道未启用（rag.graph.type=none）'} 
+
+com.nageoffer.ai.ragent.framework.exception.ServiceException: 知识图谱通道未启用（rag.graph.type=none）
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.requireClient(GraphQueryService.java:84)
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.getGraph(GraphQueryService.java:57)
+	at com.nageoffer.ai.ragent.rag.controller.GraphController.graph(GraphController.java:60)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+
+2026-08-09T22:58:27.068+08:00 ERROR 83141 --- [ragent-service] [nio-9090-exec-4] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://106.52.214.87/api/ragent/admin/kg/graph [ex] ServiceException{code='B000001',message='知识图谱通道未启用（rag.graph.type=none）'} 
+
+com.nageoffer.ai.ragent.framework.exception.ServiceException: 知识图谱通道未启用（rag.graph.type=none）
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.requireClient(GraphQueryService.java:84)
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.getGraph(GraphQueryService.java:57)
+	at com.nageoffer.ai.ragent.rag.controller.GraphController.graph(GraphController.java:60)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+
+2026-08-09T23:02:24.342+08:00  INFO 83141 --- [ragent-service] [nio-9090-exec-3] c.n.a.r.r.s.i.DefaultFileStorageService  : 知识库目录创建成功 bucket=ragent-sources, namespace=java
+2026-08-09T23:02:24.370+08:00  INFO 83141 --- [ragent-service] [nio-9090-exec-3] c.n.a.r.r.c.vector.PgVectorStoreAdmin    : 创建pgvector HNSW索引，维度: 1536
+2026-08-09T23:03:12.270+08:00 ERROR 83141 --- [ragent-service] [io-9090-exec-10] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://106.52.214.87/api/ragent/admin/kg/graph [ex] ServiceException{code='B000001',message='知识图谱通道未启用（rag.graph.type=none）'} 
+
+com.nageoffer.ai.ragent.framework.exception.ServiceException: 知识图谱通道未启用（rag.graph.type=none）
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.requireClient(GraphQueryService.java:84)
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.getGraph(GraphQueryService.java:57)
+	at com.nageoffer.ai.ragent.rag.controller.GraphController.graph(GraphController.java:60)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+
+2026-08-09T23:04:16.350+08:00 ERROR 83141 --- [ragent-service] [nio-9090-exec-6] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://106.52.214.87/api/ragent/admin/kg/graph [ex] ServiceException{code='B000001',message='知识图谱通道未启用（rag.graph.type=none）'} 
+
+com.nageoffer.ai.ragent.framework.exception.ServiceException: 知识图谱通道未启用（rag.graph.type=none）
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.requireClient(GraphQueryService.java:84)
+	at com.nageoffer.ai.ragent.rag.core.graph.GraphQueryService.getGraph(GraphQueryService.java:57)
+	at com.nageoffer.ai.ragent.rag.controller.GraphController.graph(GraphController.java:60)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+

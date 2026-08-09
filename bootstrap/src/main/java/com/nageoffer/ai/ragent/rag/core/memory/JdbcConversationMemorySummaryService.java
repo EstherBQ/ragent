@@ -33,10 +33,10 @@ import com.nageoffer.ai.ragent.rag.dao.entity.ConversationSummaryDO;
 import com.nageoffer.ai.ragent.rag.service.ConversationGroupService;
 import com.nageoffer.ai.ragent.rag.service.ConversationMessageService;
 import com.nageoffer.ai.ragent.rag.service.bo.ConversationSummaryBO;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -52,7 +52,6 @@ import static com.nageoffer.ai.ragent.rag.constant.RAGConstant.CONTEXT_FORMAT_PA
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class JdbcConversationMemorySummaryService implements ConversationMemorySummaryService {
 
     private static final String SUMMARY_LOCK_PREFIX = "ragent:memory:summary:lock:";
@@ -65,6 +64,25 @@ public class JdbcConversationMemorySummaryService implements ConversationMemoryS
     private final AgentPromptResolver agentPromptResolver;
     private final RedissonClient redissonClient;
     private final Executor memorySummaryExecutor;
+
+    public JdbcConversationMemorySummaryService(
+            ConversationGroupService conversationGroupService,
+            ConversationMessageService conversationMessageService,
+            MemoryProperties memoryProperties,
+            LLMService llmService,
+            PromptTemplateLoader promptTemplateLoader,
+            AgentPromptResolver agentPromptResolver,
+            RedissonClient redissonClient,
+            @Qualifier("memorySummaryExecutor") Executor memorySummaryExecutor) {
+        this.conversationGroupService = conversationGroupService;
+        this.conversationMessageService = conversationMessageService;
+        this.memoryProperties = memoryProperties;
+        this.llmService = llmService;
+        this.promptTemplateLoader = promptTemplateLoader;
+        this.agentPromptResolver = agentPromptResolver;
+        this.redissonClient = redissonClient;
+        this.memorySummaryExecutor = memorySummaryExecutor;
+    }
 
     @Override
     public void compressIfNeeded(String conversationId, String userId, ChatMessage message) {

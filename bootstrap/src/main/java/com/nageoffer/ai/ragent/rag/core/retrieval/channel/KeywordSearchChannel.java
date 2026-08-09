@@ -21,8 +21,8 @@ import cn.hutool.core.collection.CollUtil;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
 import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
 import com.nageoffer.ai.ragent.rag.core.keyword.KeywordRetrieverService;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -42,13 +42,21 @@ import java.util.concurrent.Executor;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @ConditionalOnProperty(prefix = "rag.keyword", name = "type", havingValue = "es")
 public class KeywordSearchChannel implements SearchChannel {
 
     private final KeywordRetrieverService keywordRetriever;
     private final SearchChannelProperties properties;
     private final Executor innerRetrievalExecutor;
+
+    public KeywordSearchChannel(
+            KeywordRetrieverService keywordRetriever,
+            SearchChannelProperties properties,
+            @Qualifier("innerRetrievalExecutor") Executor innerRetrievalExecutor) {
+        this.keywordRetriever = keywordRetriever;
+        this.properties = properties;
+        this.innerRetrievalExecutor = innerRetrievalExecutor;
+    }
 
     @Override
     public String getName() {
